@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer components {
+  .chat-bubble {
+    @apply max-w-xs lg:max-w-md px-4 py-2 rounded-lg shadow-sm;
+  }
+  
+  .chat-bubble-user {
+    @apply bg-blue-500 text-white ml-auto;
+  }
+  
+  .chat-bubble-doctor {
+    @apply bg-gray-100 text-gray-800 mr-auto;
+  }
+  
+  .avatar-container {
+    @apply relative w-32 h-32 mx-auto mb-6;
+  }
+  
+  .voice-wave {
+    @apply flex items-center justify-center space-x-1;
+  }
+  
+  .wave-bar {
+    @apply w-1 bg-blue-500 rounded-full animate-pulse;
+  }
+  
+  /* Ensure input text is visible */
+  input[type="text"] {
+    @apply text-gray-900 bg-white;
+    color: #111827 !important;
+    background-color: #ffffff !important;
+  }
+  
+  input[type="text"]::placeholder {
+    @apply text-gray-500;
+    color: #6b7280 !important;
+  }
+}
